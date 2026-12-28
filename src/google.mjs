@@ -7,6 +7,8 @@ const API = "https://www.googleapis.com/webmasters/v3";
 const INSPECT_URL = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect";
 export const PAGE_SIZE = 25000;
 
+const MAX_PER_MINUTE = 300; // a quarter of Google's own limit per person
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const base64url = (input) => {
@@ -37,9 +39,24 @@ async function serviceAccountAssertion(account, now) {
 //   { access_token }                                a short-lived token, e.g. from GitHub Actions
 //   { client_id, client_secret, refresh_token }     your own Google sign-in
 //   { client_email, private_key }                   a service account key
-export function createGoogle(credentials, { fetch: fetcher = (...args) => fetch(...args), retryDelay = 2000 } = {}) {
+export function createGoogle(credentials, { fetch: fetcher = (...args) => fetch(...args), retryDelay = 2000, perMinute = MAX_PER_MINUTE, windowMs = 60_000 } = {}) {
   let token = null;
   let sites = null;
+  const recent = []; // start times of the latest requests
+
+  // Waits when too many requests were made in the last minute, so a runaway
+  // loop slows down instead of using up the shared Google allowance.
+  async function takeTurn() {
+    for (;;) {
+      const now = Date.now();
+      while (recent.length && recent[0] <= now - windowMs) recent.shift();
+      if (recent.length < perMinute) {
+        recent.push(now);
+        return;
+      }
+      await sleep(recent[0] + windowMs - now);
+    }
+  }
 
   async function accessToken() {
     if (credentials.access_token) return credentials.access_token;
@@ -69,6 +86,7 @@ export function createGoogle(credentials, { fetch: fetcher = (...args) => fetch(
 
   async function request(url, body) {
     for (let attempt = 0; ; attempt += 1) {
+      await takeTurn();
       const response = await fetcher(url, {
         method: body ? "POST" : "GET",
         headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" },

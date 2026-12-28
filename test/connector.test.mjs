@@ -53,6 +53,17 @@ test("busy responses are retried, permission errors are not", async () => {
   assert.equal(tries, 1);
 });
 
+test("too many requests in a minute wait their turn, and none are dropped", async () => {
+  const times = [];
+  const google = createGoogle({ access_token: "t" }, {
+    perMinute: 5, windowMs: 200,
+    fetch: async () => { times.push(Date.now()); return Response.json({ rows: [] }); },
+  });
+  await Promise.all(Array.from({ length: 12 }, () => google.query("x", {}, 1)));
+  assert.equal(times.length, 12);
+  for (let i = 5; i < times.length; i += 1) assert.ok(times[i] - times[i - 5] >= 190);
+});
+
 test("compare_periods counts lost and new pages", async () => {
   const { google } = fake((url, body) => Response.json({
     rows: body.startDate === "2026-05-16"

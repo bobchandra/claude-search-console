@@ -117,6 +117,7 @@ Google only shares Search Console data with apps that are registered with it. Pa
 - **Read-only.** It asks Google only for permission to view Search Console data. It can't change anything.
 - **Your sign-in stays with you.** It is saved in a private file on your computer and, if you use the web setup, as an encrypted secret in your Cloudflare account.
 - **Google hides rare searches.** Query lists add up to less than your site's total clicks. That is true of every tool that uses Google's data.
+- **Built-in speed limit.** Each running copy makes at most 300 Google requests a minute. Beyond that it waits, so a runaway loop can't flood Google.
 - **Recent days are incomplete.** Reports end 3 days ago unless you ask for fresh data.
 
 ## For developers
