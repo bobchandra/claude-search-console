@@ -1,0 +1,11 @@
+{
+  "name": "claude-search-console",
+  "version": "1.0.0",
+  "description": "Ask Claude about your Google Search Console data. Free, open source and read-only.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": { "claude-search-console": "bin/cli.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

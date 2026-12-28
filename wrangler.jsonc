@@ -1,0 +1,8 @@
+{
+  "name": "claude-search-console",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Request logs would contain your secret address, so they stay off.
+  "observability": { "enabled": false }
+}

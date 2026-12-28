@@ -1,0 +1,33 @@
+# Optional: run any tool from GitHub Actions with no stored Google key.
+# Copy to .github/workflows/search-console.yml in a PRIVATE repository, because results appear in the run log.
+# Set up Workload Identity Federation (https://github.com/google-github-actions/auth), give the service
+# account access to your Search Console properties, then add the repository variables
+# GSC_WIF_PROVIDER and GSC_SERVICE_ACCOUNT.
+name: search-console
+on:
+  workflow_dispatch:
+    inputs:
+      tool: { description: 'Tool name', default: 'sites_overview' }
+      arguments: { description: 'Tool inputs as JSON', default: '{}' }
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: bobchandra/claude-search-console }
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GSC_WIF_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+      - env:
+          GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          TOOL: ${{ inputs.tool }}
+          ARGUMENTS: ${{ inputs.arguments }}
+        run: node bin/cli.mjs call "$TOOL" "$ARGUMENTS"
