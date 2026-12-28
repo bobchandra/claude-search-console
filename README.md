@@ -2,10 +2,10 @@
 
 Ask Claude about your Google Search Console data in plain language. Free, open source and read-only.
 
-> *How are my sites doing this month?*
-> *Which pages lost the most clicks, and for which searches?*
-> *What am I close to ranking for?*
-> *Is this page indexed? If not, why not?*
+- *How are my sites doing this month?*
+- *Which pages lost the most clicks, and for which searches?*
+- *What am I close to ranking for?*
+- *Is this page indexed? If not, why not?*
 
 You run it yourself, and it reads Google live. There is no subscription, no limit on how many sites you connect, and no company in the middle storing your data. It's a free option if all you need from a tool like Windsor.ai or GSC Wizard is Search Console inside Claude.
 
