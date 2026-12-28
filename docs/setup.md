@@ -2,9 +2,9 @@
 
 Do parts 1 and 2 first. Then follow part 3 for the Claude app you use.
 
-## 1. Get permission from Google
+## 1. Register your private app with Google
 
-Use the Google account that can see your sites in Search Console.
+This is a one-time step, similar to getting an API key. It's free and doesn't need a payment card. Use the Google account that can see your sites in Search Console.
 
 1. Create a project at [console.cloud.google.com/projectcreate](https://console.cloud.google.com/projectcreate). Any name works. Keep it selected at the top of the page for the next steps.
 2. Open the [Search Console API page](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com) and select **Enable**.
@@ -19,10 +19,10 @@ You need [Node.js](https://nodejs.org) 20 or later. Put the project in a folder 
 ```sh
 git clone https://github.com/bobchandra/claude-search-console
 cd claude-search-console
-node bin/cli.mjs login /path/to/client_secret.json
+node bin/cli.mjs login
 ```
 
-Open the address it prints, on the same computer, and sign in. Google warns that it hasn't verified the app. That's expected, because the app is yours: select **Advanced**, then continue. When it works, the terminal lists your sites. You can now delete the downloaded JSON file.
+It finds the file in your Downloads folder and opens Google's sign-in page. If you saved the file somewhere else, add its path to the end of the command. Google warns that it hasn't verified the app. That's expected, because the app is yours: select **Advanced**, then continue. When it works, the terminal lists your sites. You can now delete the downloaded JSON file.
 
 ## 3. Connect Claude
 

@@ -3,8 +3,9 @@
 // (no command)     run as a local connector for Claude Code or Claude Desktop
 // call <tool> ...  run one tool and print the result
 // worker-secrets   write the secrets file for the Cloudflare setup
+import { spawn } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -23,12 +24,33 @@ function savePrivate(path, data) {
 
 function credentials() {
   if (process.env.GSC_ACCESS_TOKEN) return { access_token: process.env.GSC_ACCESS_TOKEN };
-  if (!existsSync(STORE)) throw new Error("Not signed in yet. Run: node bin/cli.mjs login /path/to/client_secret.json");
+  if (!existsSync(STORE)) throw new Error("Not signed in yet. Run: node bin/cli.mjs login");
   return JSON.parse(readFileSync(STORE, "utf8"));
 }
 
-async function login(file) {
-  if (!file) throw new Error("Usage: node bin/cli.mjs login /path/to/client_secret.json");
+// Google names the download client_secret_<id>.json, so look for the newest one.
+function newestClientFile() {
+  const folder = join(homedir(), "Downloads");
+  const files = existsSync(folder)
+    ? readdirSync(folder).filter((name) => /^client_secret.*\.json$/.test(name)).map((name) => join(folder, name))
+    : [];
+  return files.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
+}
+
+function openBrowser(url) {
+  const [program, args] = {
+    darwin: ["open", [url]],
+    win32: ["rundll32", ["url.dll,FileProtocolHandler", url]],
+  }[process.platform] || ["xdg-open", [url]];
+  const child = spawn(program, args, { stdio: "ignore", detached: true });
+  child.on("error", () => {}); // the address is printed as well
+  child.unref();
+}
+
+async function login(chosen) {
+  const file = chosen || newestClientFile();
+  if (!file) throw new Error("No client_secret file found in your Downloads folder. Run: node bin/cli.mjs login /path/to/client_secret.json");
+  console.log(`Using ${file}`);
   const data = JSON.parse(readFileSync(resolve(file), "utf8"));
   if (data.type === "service_account") {
     savePrivate(STORE, { client_email: data.client_email, private_key: data.private_key });
@@ -58,7 +80,8 @@ async function login(file) {
           access_type: "offline", prompt: "consent", state,
           code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256",
         });
-        console.log(`Open this address in a browser on this computer and sign in:\n\n${url}\n`);
+        console.log(`Your browser should open so you can sign in. If it doesn't, open this address on this computer:\n\n${url}\n`);
+        openBrowser(url.href);
       });
     });
     const response = await fetch("https://oauth2.googleapis.com/token", {
