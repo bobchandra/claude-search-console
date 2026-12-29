@@ -7,5 +7,5 @@
   "license": "MIT",
   "bin": { "claude-search-console": "bin/cli.mjs" },
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test" }
+  "scripts": { "test": "node --test test/*.test.mjs" }
 }
