@@ -6,7 +6,10 @@
   "compatibility_flags": ["global_fetch_strictly_public"],
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "searchconsolechat.com", "custom_domain": true }, { "pattern": "www.searchconsolechat.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "searchconsolechat.com/*", "zone_name": "searchconsolechat.com" },
+    { "pattern": "www.searchconsolechat.com/*", "zone_name": "searchconsolechat.com" }
+  ],
   // Holds encrypted sign-ins. Wrangler creates the namespace on the first deploy.
   "kv_namespaces": [{ "binding": "OAUTH_KV" }],
   // Secrets to add in Cloudflare: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
