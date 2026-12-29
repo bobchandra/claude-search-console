@@ -27,6 +27,7 @@ th{font-size:14px;color:var(--soft);font-weight:600}
 th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 .up{color:var(--up)}.down{color:var(--down)}
+.wrap{overflow-wrap:anywhere}#connect{scroll-margin-top:20px}
 ol{padding-left:22px}li{margin:8px 0}
 footer{margin-top:70px;padding-top:20px;padding-bottom:40px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 @media(max-width:560px){.answer{padding:18px 14px}table{min-width:0;font-size:15px}th{font-size:13px}th,td{padding:8px 4px}.address code{font-size:15px;padding:13px 14px}}
@@ -47,16 +48,7 @@ export const home = () => layout("Search Console Chat: ask Claude about your Goo
 <h1>Ask Claude how your site is doing on Google</h1>
 <p class="lead">Search Console Chat connects your Google Search Console account to Claude. Ask a question in plain words and Claude answers from your own search data. It's free and read-only.</p>
 <div class="address"><code id="address">https://searchconsolechat.com/mcp</code><button id="copy" type="button">Copy address</button></div>
-<p class="note">Paste this address into Claude as a custom connector.</p>
-
-<h2>Connect Search Console to Claude</h2>
-<ol>
-<li>In Claude, open <a href="https://claude.ai/customize/connectors">Customize → Connectors</a> and add a custom connector.</li>
-<li>Paste the address above.</li>
-<li>Sign in with the Google account that can see your sites in Search Console.</li>
-<li>Ask Claude: “How are my sites doing on Google this month?”</li>
-</ol>
-<p class="note">On a Claude Team or Enterprise plan, an owner adds the connector first.</p>
+<p class="note">Paste this address into Claude as a custom connector. <a href="#connect">How to connect</a></p>
 
 <h2>What you can ask</h2>
 <div class="answer"><p class="ask">Why did my recipe site drop?</p>
@@ -70,6 +62,15 @@ export const home = () => layout("Search Console Chat: ask Claude about your Goo
 <tr><td>gluten free bakery</td><td>11.6</td><td>1,850</td><td>12</td></tr></tbody></table>
 <p>Both searches sit just below the top results, with plenty of people looking.</p></div>
 <p class="note">These examples use made-up sites and numbers. You can also ask whether a page is on Google, which pages compete with each other, and what changed since last year.</p>
+
+<h2 id="connect">Connect Search Console to Claude</h2>
+<ol>
+<li>In Claude, open <a href="https://claude.ai/customize/connectors">Customize → Connectors</a> and add a custom connector.</li>
+<li>Paste this address: <strong class="wrap">https://searchconsolechat.com/mcp</strong></li>
+<li>Sign in with the Google account that can see your sites in Search Console.</li>
+<li>Ask Claude: “How are my sites doing on Google this month?”</li>
+</ol>
+<p class="note">On a Claude Team or Enterprise plan, an owner adds the connector first.</p>
 
 <h2>What happens to your data</h2>
 <ul>
