@@ -560,7 +560,7 @@ Search Console Chat</a>
 <p style="margin: 0">I wanted to run my business and manage all my operations within AI. That included seeing how my websites do on Google.</p>
 <p style="margin: 0">I looked at GSC Wizard and Windsor.ai. GSC Wizard has a lot of advanced tables and pages, and I wasn’t using most of them. I don’t think most people need them.</p>
 <p style="margin: 0">Each subscription would also have cost me a couple of hundred dollars a year.</p>
-<p style="margin: 0; font-weight: 700">So I built this tool, and now anyone can use it for free.</p>
+<p style="margin: 0; font-weight: 700">So I built this tool so anyone can use it for free.</p>
 <p style="margin: 6px 0 0; border-top: 2px solid #ecdcc8; padding-top: 18px"><a href="https://bobchandra.com" style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 24px">Bob Chandra</a></p>
 </div>
 </div>
