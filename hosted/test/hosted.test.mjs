@@ -87,7 +87,7 @@ const ask = (token, message = { jsonrpc: "2.0", id: 1, method: "tools/call", par
   send("/mcp", { method: "POST", body: JSON.stringify(message), headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
 
 test("pages load and unknown addresses give 404", async () => {
-  for (const path of ["/", "/privacy", "/terms", "/health"]) assert.equal((await send(path)).status, 200, path);
+  for (const path of ["/", "/privacy", "/terms", "/preview", "/health"]) assert.equal((await send(path)).status, 200, path);
   assert.equal((await send("/nope")).status, 404);
   assert.equal((await send("https://www.searchconsolechat.com/privacy")).headers.get("location"), `${ORIGIN}/privacy`);
 });

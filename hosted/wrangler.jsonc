@@ -2,6 +2,7 @@
   // The hosted version at searchconsolechat.com. To run a private copy instead, use the file one folder up.
   "name": "search-console-chat",
   "main": "worker.mjs",
+  "assets": { "directory": "./public" },
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["global_fetch_strictly_public"],
   "workers_dev": false,
