@@ -3,6 +3,7 @@ export const landing = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Search Console Chat: ask Claude about your Google Search data</title>
 <meta name="description" content="Connect Google Search Console to Claude and ask which searches bring people to your site. Completely free, with no paid version.">
+<link rel="canonical" href="https://searchconsolechat.com/"><link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Outfit;src:url(/fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}

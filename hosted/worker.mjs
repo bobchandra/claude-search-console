@@ -5,9 +5,10 @@ import {
 } from "@cloudflare/workers-oauth-provider";
 import { createGoogle, SCOPE } from "../src/google.mjs";
 import { handleMessage } from "../src/mcp.mjs";
-import { home, privacy, terms, consentPage, messagePage } from "./pages.mjs";
+import { privacy, terms, consentPage, messagePage } from "./pages.mjs";
 import { landing } from "./home.mjs";
 
+const GOOGLE_OWNER_FILE = "google9e5079764427c852.html";
 const ORIGIN = "https://searchconsolechat.com";
 const CALLBACK = `${ORIGIN}/callback`;
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -97,8 +98,10 @@ const site = {
     if (hostname.startsWith("www.")) return Response.redirect(ORIGIN + pathname, 301);
     const get = request.method === "GET" || request.method === "HEAD";
     try {
-      if (get && pathname === "/") return page(home());
-      if (get && pathname === "/preview") return page(landing, 200, new Headers({ "X-Robots-Tag": "noindex" }));
+      if (get && pathname === "/") return page(landing);
+      // Proves to Google Search Console who owns the domain. Google's brand check needs it to stay.
+      if (get && pathname === `/${GOOGLE_OWNER_FILE}`) return new Response(`google-site-verification: ${GOOGLE_OWNER_FILE}`, { headers: { "Content-Type": "text/html" } });
+      if (get && pathname === "/preview") return redirect(ORIGIN + "/");
       if (get && pathname === "/privacy") return page(privacy());
       if (get && pathname === "/terms") return page(terms());
       if (pathname === "/health") return json({ ok: true });
