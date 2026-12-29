@@ -33,24 +33,47 @@ const layout = (title, description, body, small = false) => `<!doctype html>
 <p>Completely free. Built by <a href="https://bobchandra.com">Bob Chandra</a>. Search Console Chat is an independent project and isn't affiliated with Google or Anthropic.</p></footer>
 </body></html>`;
 
-export const privacy = () => layout("Privacy policy | Search Console Chat", "What Search Console Chat reads, stores and shares.", `
+export const privacy = () => layout("Privacy policy | Search Console Chat", "What Google user data Search Console Chat accesses, and how it is used, stored, shared and deleted.", `
 <h1>Privacy policy</h1><p class="note">Effective 29 December 2026</p>
-<p>Search Console Chat is run by Bob Chandra. It lets Claude answer questions using your Google Search Console data. This policy covers the hosted service at searchconsolechat.com.</p>
-<h2>What the service reads from Google</h2>
-<ul><li><strong>Search Console data, read-only:</strong> your list of sites, search performance reports, page indexing results and sitemaps. The service reads them only when you ask Claude something that needs them.</li></ul>
-<p>The service doesn't ask Google for your name, email address or account ID.</p>
-<h2>What the service stores</h2>
-<ul><li>Your Google sign-in token, encrypted.</li><li>A random number that identifies the connection.</li><li>Technical details of the app you connected, such as its name and return address.</li></ul>
-<p>Search Console reports are not stored, and request logging is turned off. Stored connections are deleted after 90 days without use.</p>
-<h2>Who receives your data</h2>
-<ul><li><strong>The app you connect,</strong> normally Claude, made by Anthropic, receives the results you ask for. Its own privacy policy applies from there.</li>
-<li><strong>Cloudflare</strong> hosts the service and its encrypted storage.</li></ul>
-<p>Your data is never sold, used for advertising, or used by this service to train AI models. Nobody reads it, unless you ask for help and agree, or the law requires it.</p>
-<h2>Google's user data policy</h2>
+<p>Search Console Chat is a free service run by Bob Chandra. It connects your Google Search Console account to Claude, the AI assistant made by Anthropic, so Claude can answer questions about how your websites do on Google Search.</p>
+<p>This policy explains what data the service at searchconsolechat.com accesses, how that data is used, stored, shared and protected, and how you can delete it. If you run your own copy of the open source code, your copy uses your own Google app and this policy doesn't cover it.</p>
+<h2>Google user data we access</h2>
+<p>When you sign in with Google, you are asked for one permission: to view Search Console data for your verified sites (<code>webmasters.readonly</code>). It is read-only. The service can't change, add or delete anything in your Search Console account.</p>
+<p>With that permission, the service can read:</p>
+<ul><li><strong>Your list of sites:</strong> the websites in your Search Console account and your permission level for each one.</li>
+<li><strong>Search performance reports:</strong> searches, page addresses, countries, devices, dates, clicks, impressions, click rates and average positions.</li>
+<li><strong>Page indexing results:</strong> whether a page you ask about is on Google, when Google last read it, and any problem Google reports.</li>
+<li><strong>Sitemaps:</strong> their addresses, when Google last read them, and any errors or warnings.</li></ul>
+<p>The service doesn't ask Google for your name, email address, profile picture, contacts, Gmail, Drive files or any other Google data. Google gives the service a sign-in token, which lets it make these requests for you. The service never sees your Google password.</p>
+<h2>How we use Google user data</h2>
+<p>Search Console data is used for one purpose: to answer the questions you ask in the app you connected. When you ask a question that needs your data, the connected app sends a request to the service. The service gets the matching report from Google, works out totals or comparisons where needed, and returns the result to the app.</p>
+<p>Your sign-in token is used only to make those requests and to check that you still allow access. The service doesn't use your data for advertising, profiling, market research or credit decisions, and doesn't use it to develop, improve or train AI models.</p>
+<h2>What we store, and for how long</h2>
+<ul><li><strong>Your Google sign-in token:</strong> stored encrypted, so you don't have to sign in for every question. It is deleted when the connection ends.</li>
+<li><strong>A random number</strong> that identifies the connection. It isn't linked to your name or email address.</li>
+<li><strong>Technical details of the app you connected,</strong> such as its name and return address.</li></ul>
+<p>A connection ends after 90 days without use, and its stored token is then deleted. Search Console reports are not saved to storage: they are held in memory only while your request is being answered. The service keeps no log of your questions or of the results.</p>
+<h2>Who we share data with</h2>
+<ul><li><strong>The app you connect,</strong> normally Claude, made by Anthropic, receives the results of the questions you ask. The app's own privacy policy covers what happens to them there. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
+<li><strong>Cloudflare</strong> hosts the service and its encrypted storage, and processes data only to run them.</li></ul>
+<p>Your data is never sold, rented or given to advertisers or data brokers. Nobody reads your Google user data, unless you ask for help and agree to it, it is needed for a security investigation, or the law requires it.</p>
+<h2>How we protect data</h2>
+<ul><li>All connections to the service, to Google and to the connected app use encrypted HTTPS.</li>
+<li>Your Google sign-in token is encrypted before it is stored, with a key that belongs to your connection.</li>
+<li>The service asks Google for read-only access and nothing more.</li>
+<li>The code is <a href="${REPO}">open source</a>, so anyone can check how it works.</li></ul>
+<h2>How to remove access and delete your data</h2>
+<ul><li><strong>Stop access:</strong> remove Search Console Chat from your <a href="https://myaccount.google.com/connections">Google account connections</a>. The service can no longer read your data after that. You can also remove the connector in Claude.</li>
+<li><strong>Automatic deletion:</strong> once access is removed at Google, the stored token is deleted the next time the connected app tries to renew the connection, or after 90 days without use.</li></ul>
+<p>For any question about deleting your data, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+<h2>Google API Services User Data Policy</h2>
 <p>Search Console Chat's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-<h2>How to remove access</h2>
-<p>Remove Search Console Chat from your <a href="https://myaccount.google.com/connections">Google account connections</a>. The service can no longer read your data after that. The stored connection is deleted the next time the connected app tries to renew it, or after 90 days without use.</p>
-<h2>Changes and questions</h2><p>Changes to this policy will be posted here with a new date. For questions, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`);
+<h2>Cookies and website visitors</h2>
+<p>This website has no advertising and no visitor tracking. Cookies are set only while you connect an app, to keep the sign-in secure, and they expire shortly after. Cloudflare handles technical details such as your IP address in order to deliver the pages and block attacks.</p>
+<h2>Children</h2>
+<p>The service is meant for people who manage websites. It isn't directed at children under 13.</p>
+<h2>Changes to this policy</h2><p>Changes will be posted on this page with a new date. If the service ever needs to use Google user data in a new way, you will be asked to agree first.</p>
+<h2>Contact</h2><p>Search Console Chat is run by Bob Chandra. For privacy questions or requests, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`);
 
 export const terms = () => layout("Terms of use | Search Console Chat", "Terms for using Search Console Chat.", `
 <h1>Terms of use</h1><p class="note">Effective 29 December 2026</p>
