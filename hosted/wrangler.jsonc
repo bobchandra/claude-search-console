@@ -12,6 +12,7 @@
   ],
   // Holds encrypted sign-ins. Wrangler creates the namespace on the first deploy.
   "kv_namespaces": [{ "binding": "OAUTH_KV" }],
-  // Secrets to add in Cloudflare: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+  // Public ID of the Google app. Its secret, GOOGLE_CLIENT_SECRET, is kept only in Cloudflare.
+  "vars": { "GOOGLE_CLIENT_ID": "208609811956-62v4rpevk80o914ta06ctc0rdj1siojd.apps.googleusercontent.com" },
   "observability": { "enabled": false }
 }
