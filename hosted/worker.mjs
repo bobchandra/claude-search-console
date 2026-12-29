@@ -6,6 +6,7 @@ import {
 import { createGoogle, SCOPE } from "../src/google.mjs";
 import { handleMessage } from "../src/mcp.mjs";
 import { home, privacy, terms, consentPage, messagePage } from "./pages.mjs";
+import { landing } from "./home.mjs";
 
 const ORIGIN = "https://searchconsolechat.com";
 const CALLBACK = `${ORIGIN}/callback`;
@@ -97,6 +98,7 @@ const site = {
     const get = request.method === "GET" || request.method === "HEAD";
     try {
       if (get && pathname === "/") return page(home());
+      if (get && pathname === "/preview") return page(landing, 200, new Headers({ "X-Robots-Tag": "noindex" }));
       if (get && pathname === "/privacy") return page(privacy());
       if (get && pathname === "/terms") return page(terms());
       if (pathname === "/health") return json({ ok: true });
