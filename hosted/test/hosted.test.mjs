@@ -13,7 +13,7 @@ const BACK = "https://claude.ai/api/mcp/auth_callback";
 const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 let mf;
 let revoked = false;
-let granted = `openid ${SCOPE}`;
+let granted = SCOPE;
 
 const google = async (request) => {
   const url = new URL(request.url);
@@ -23,8 +23,7 @@ const google = async (request) => {
     if (form.get("grant_type") === "authorization_code") {
       const person = form.get("code");
       assert.ok(form.get("code_verifier"));
-      const claims = Buffer.from(JSON.stringify({ sub: person })).toString("base64url");
-      return Response.json({ access_token: `at-${person}`, refresh_token: `rt-${person}`, id_token: `x.${claims}.x`, scope: granted, expires_in: 3600 });
+      return Response.json({ access_token: `at-${person}`, refresh_token: `rt-${person}`, scope: granted, expires_in: 3600 });
     }
     if (revoked) return Response.json({ error: "invalid_grant" }, { status: 400 });
     return Response.json({ access_token: form.get("refresh_token").replace("rt", "at"), expires_in: 3600 });
@@ -105,7 +104,7 @@ test("the connector refuses anyone who hasn't signed in and says where to", asyn
 test("Google is asked for read-only access only", async () => {
   const { url } = await toGoogle(await openConsent());
   assert.equal(url.hostname, "accounts.google.com");
-  assert.equal(url.searchParams.get("scope"), `openid ${SCOPE}`);
+  assert.equal(url.searchParams.get("scope"), SCOPE);
   assert.equal(url.searchParams.get("redirect_uri"), `${ORIGIN}/callback`);
 });
 
@@ -143,10 +142,10 @@ test("an app's name can't inject code into the approval page", async () => {
 });
 
 test("leaving the Search Console box unticked gives a clear message", async () => {
-  granted = "openid";
+  granted = "";
   const step = await toGoogle(await openConsent());
   const response = await send(`/callback?code=dan&state=${encodeURIComponent(step.url.searchParams.get("state"))}`, { headers: { Cookie: step.cookie } });
-  granted = `openid ${SCOPE}`;
+  granted = SCOPE;
   assert.equal(response.status, 400);
   assert.match(await response.text(), /tick the box/);
 });
