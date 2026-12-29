@@ -99,10 +99,10 @@ export const privacy = () => layout("Privacy policy | Search Console Chat", "Wha
 <h1>Privacy policy</h1><p class="note">Effective 29 December 2026</p>
 <p>Search Console Chat is run by Bob Chandra. It lets Claude answer questions using your Google Search Console data. This policy covers the hosted service at searchconsolechat.com.</p>
 <h2>What the service reads from Google</h2>
-<ul><li><strong>Search Console data, read-only:</strong> your list of sites, search performance reports, page indexing results and sitemaps. The service reads them only when you ask Claude something that needs them.</li>
-<li><strong>Your Google account ID:</strong> a number that tells one person's connection from another's. The service doesn't ask for your name or email address.</li></ul>
+<ul><li><strong>Search Console data, read-only:</strong> your list of sites, search performance reports, page indexing results and sitemaps. The service reads them only when you ask Claude something that needs them.</li></ul>
+<p>The service doesn't ask Google for your name, email address or account ID.</p>
 <h2>What the service stores</h2>
-<ul><li>Your Google sign-in token, encrypted.</li><li>Your Google account ID.</li><li>Technical details of the app you connected, such as its name and return address.</li></ul>
+<ul><li>Your Google sign-in token, encrypted.</li><li>A random number that identifies the connection.</li><li>Technical details of the app you connected, such as its name and return address.</li></ul>
 <p>Search Console reports are not stored, and request logging is turned off. Stored connections are deleted after 90 days without use.</p>
 <h2>Who receives your data</h2>
 <ul><li><strong>The app you connect,</strong> normally Claude, made by Anthropic, receives the results you ask for. Its own privacy policy applies from there.</li>
@@ -111,7 +111,7 @@ export const privacy = () => layout("Privacy policy | Search Console Chat", "Wha
 <h2>Google's user data policy</h2>
 <p>Search Console Chat's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <h2>How to remove access</h2>
-<p>Remove Search Console Chat from your <a href="https://myaccount.google.com/connections">Google account connections</a>. The service can no longer read your data after that. To have the stored connection deleted right away, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+<p>Remove Search Console Chat from your <a href="https://myaccount.google.com/connections">Google account connections</a>. The service can no longer read your data after that. The stored connection is deleted the next time the connected app tries to renew it, or after 90 days without use.</p>
 <h2>Changes and questions</h2><p>Changes to this policy will be posted here with a new date. For questions, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`);
 
 export const terms = () => layout("Terms of use | Search Console Chat", "Terms for using Search Console Chat.", `

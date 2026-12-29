@@ -58,7 +58,7 @@ async function startGoogle(request, env) {
   const { state, headers } = await oauth.beginUpstream(approved.request, { data: { verifier }, headers: approved.headers });
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.search = new URLSearchParams({
-    client_id: env.GOOGLE_CLIENT_ID, redirect_uri: CALLBACK, response_type: "code", scope: `openid ${SCOPE}`,
+    client_id: env.GOOGLE_CLIENT_ID, redirect_uri: CALLBACK, response_type: "code", scope: SCOPE,
     access_type: "offline", prompt: "consent select_account", state,
     code_challenge: challenge, code_challenge_method: "S256",
   });
@@ -74,17 +74,17 @@ async function finishGoogle(request, env) {
   const { ok, data: token } = await googleToken(env, {
     grant_type: "authorization_code", code: query.get("code"), code_verifier: data.verifier, redirect_uri: CALLBACK,
   });
-  if (!ok || !token.refresh_token || !token.id_token) {
+  if (!ok || !token.refresh_token) {
     return page(messagePage("Google sign-in didn't finish", "Go back to Claude and connect again."), 502, headers);
   }
   if (!String(token.scope).split(" ").includes(SCOPE)) {
     return page(messagePage("Search Console permission is missing",
       "On Google's page, tick the box that lets the app view your Search Console data. Go back to Claude and connect again."), 400, headers);
   }
-  // The ID token came straight from Google over HTTPS, so its signature needs no second check.
-  const claims = JSON.parse(atob(token.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+  // A random number stands for the connection. Asking Google who the person is would add a second
+  // permission screen with a box that is unticked by default, and the connector doesn't need to know.
   const { redirectTo } = await oauth.completeAuthorization({
-    request: original, userId: claims.sub, metadata: {}, scope: original.scope,
+    request: original, userId: crypto.randomUUID(), metadata: {}, scope: original.scope,
     props: { refreshToken: token.refresh_token },
   });
   return redirect(redirectTo, headers);
