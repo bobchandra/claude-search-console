@@ -92,7 +92,8 @@ async function finishGoogle(request, env) {
 
 const site = {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { hostname, pathname } = new URL(request.url);
+    if (hostname.startsWith("www.")) return Response.redirect(ORIGIN + pathname, 301);
     const get = request.method === "GET" || request.method === "HEAD";
     try {
       if (get && pathname === "/") return page(home());
