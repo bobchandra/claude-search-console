@@ -131,3 +131,5 @@ node bin/cli.mjs call compare_periods '{"site":"example.com","dimension":"query"
 [`examples/github-actions.yml`](examples/github-actions.yml) runs the same tools from GitHub with no stored Google key.
 
 This project is independent and isn't affiliated with Google, Anthropic, Windsor.ai or GSC Wizard. Available under the [MIT license](LICENSE).
+
+Built by [Bob Chandra](https://bobchandra.com).
