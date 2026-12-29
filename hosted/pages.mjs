@@ -14,9 +14,11 @@ h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-.025em;margin
 h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:60px 0 14px}
 p,li{max-width:66ch}
 .lead{font-size:20px;color:var(--soft)}
+.free{display:inline-block;background:var(--sun);font-weight:700;font-size:19px;padding:8px 16px;border-radius:9px;margin:6px 0 0}
 .address{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 8px}
 .address code{background:var(--ink);color:#e6f0df;padding:13px 18px;border-radius:9px;font-size:17px;overflow-wrap:anywhere}
 button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:12px 20px;background:var(--sun);color:var(--ink);cursor:pointer}
+.button{display:inline-block;font-weight:600;text-decoration:none;border-radius:9px;padding:12px 20px;background:var(--ink);color:#e6f0df}
 button.plain{background:none;border:1px solid var(--line)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 .note{font-size:15px;color:var(--soft)}
@@ -37,18 +39,20 @@ footer{margin-top:70px;padding-top:20px;padding-bottom:40px;border-top:1px solid
 const layout = (title, description, body, small = false) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}"><style>${CSS}</style></head><body>
-<header><a class="name" href="/">Search Console Chat</a><a href="${REPO}">Source code</a></header>
+<header><a class="name" href="/">Search Console Chat</a><a href="${REPO}">Open source on GitHub</a></header>
 <main${small ? ' class="small"' : ""}>${body}</main>
 <footer><p><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a> &nbsp; <a href="mailto:${EMAIL}">Contact</a></p>
-<p>Built by <a href="https://bobchandra.com">Bob Chandra</a>. Search Console Chat is an independent project and isn't affiliated with Google or Anthropic.</p></footer>
+<p>Completely free. Built by <a href="https://bobchandra.com">Bob Chandra</a>. Search Console Chat is an independent project and isn't affiliated with Google or Anthropic.</p></footer>
 </body></html>`;
 
 export const home = () => layout("Search Console Chat: ask Claude about your Google Search data",
-  "Connect Google Search Console to Claude and ask which searches bring people to your site. Free and read-only.", `
+  "Connect Google Search Console to Claude and ask which searches bring people to your site. Completely free, with no paid version.", `
 <h1>Ask Claude how your site is doing on Google</h1>
-<p class="lead">Search Console Chat connects your Google Search Console account to Claude. Ask a question in plain words and Claude answers from your own search data. It's free and read-only.</p>
+<p class="lead">Search Console Chat connects your Google Search Console account to Claude. Ask a question in plain words and Claude answers from your own search data.</p>
+<p class="free">Completely free. There is no paid version.</p>
 <div class="address"><code id="address">https://searchconsolechat.com/mcp</code><button id="copy" type="button">Copy address</button></div>
 <p class="note">Paste this address into Claude as a custom connector. <a href="#connect">How to connect</a></p>
+<p class="note">Rather run it yourself? <a href="${REPO}">Get the code on GitHub</a></p>
 
 <h2>What you can ask</h2>
 <div class="answer"><p class="ask">Why did my recipe site drop?</p>
@@ -70,7 +74,11 @@ export const home = () => layout("Search Console Chat: ask Claude about your Goo
 <li>Sign in with the Google account that can see your sites in Search Console.</li>
 <li>Ask Claude: “How are my sites doing on Google this month?”</li>
 </ol>
+<p>Search Console Chat never asks for a card or payment, because there is nothing to buy.</p>
 <p class="note">On a Claude Team or Enterprise plan, an owner adds the connector first.</p>
+
+<h2>What does Search Console Chat cost?</h2>
+<p><strong>Nothing. Search Console Chat is completely free.</strong> There is no paid version, no trial that runs out and no feature held back for paying customers. Everyone gets everything. All you need is a Claude account and a Google account with access to Search Console.</p>
 
 <h2>What happens to your data</h2>
 <ul>
@@ -78,7 +86,10 @@ export const home = () => layout("Search Console Chat: ask Claude about your Goo
 <li><strong>Reports aren't stored.</strong> Your numbers go from Google, through this service, to Claude.</li>
 <li><strong>Your Google sign-in is stored encrypted,</strong> so you don't have to sign in for every question. You can <a href="https://myaccount.google.com/connections">remove access</a> at any time.</li>
 </ul>
-<p>Prefer to keep everything on your own computer? <a href="${REPO}">Run your own copy</a>. The code is open source.</p>
+
+<h2>Open source: take the code and run it yourself</h2>
+<p>All of the code is on GitHub under the MIT license, so you can read it, change it or build on it for free. Your own copy keeps your Google sign-in and search data in your own accounts. The GitHub page has a setup guide, and a prompt that gets Claude Code to do most of the setup for you.</p>
+<p><a class="button" href="${REPO}">View Search Console Chat on GitHub</a></p>
 <script>
 const button=document.getElementById("copy");
 button.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("address").textContent);button.textContent="Copied"}catch{button.textContent="Select and copy it"}setTimeout(()=>button.textContent="Copy address",2000)});
@@ -105,7 +116,7 @@ export const privacy = () => layout("Privacy policy | Search Console Chat", "Wha
 
 export const terms = () => layout("Terms of use | Search Console Chat", "Terms for using Search Console Chat.", `
 <h1>Terms of use</h1><p class="note">Effective 29 December 2026</p>
-<ul><li>Search Console Chat is free. Connect only Google accounts and sites you're allowed to use.</li>
+<ul><li>Search Console Chat is completely free, and there is no paid version. Connect only Google accounts and sites you're allowed to use.</li>
 <li>Don't try to disrupt the service, get around its limits, or reach other people's data.</li>
 <li>The service is provided as is, without a guarantee that it will always be available or that every answer is right. Check important decisions in Search Console itself.</li>
 <li>To the extent the law allows, Bob Chandra isn't liable for losses that come from using the service.</li>

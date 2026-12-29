@@ -90,6 +90,7 @@ const ask = (token, message = { jsonrpc: "2.0", id: 1, method: "tools/call", par
 test("pages load and unknown addresses give 404", async () => {
   for (const path of ["/", "/privacy", "/terms", "/health"]) assert.equal((await send(path)).status, 200, path);
   assert.equal((await send("/nope")).status, 404);
+  assert.equal((await send("https://www.searchconsolechat.com/privacy")).headers.get("location"), `${ORIGIN}/privacy`);
 });
 
 test("the connector refuses anyone who hasn't signed in and says where to", async () => {
