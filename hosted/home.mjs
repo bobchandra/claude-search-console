@@ -42,6 +42,25 @@ Search Console Chat</a>
 </div>
 </div>
 </section>
+<section id="plans" style="background: #1a66d9; padding: 20px 24px 76px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
+<h2 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em; color: #fff8ee">Works with every Claude plan</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<div style="background: #fdf7ee; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 26px; line-height: 1.15; border-left: 10px solid #34a853; border-radius: 4px; padding-left: 14px">Free</h3>
+<p style="margin: 0">Claude lets you add one custom connector. If you already have one, remove it first.</p>
+</div>
+<div style="background: #fdf7ee; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 26px; line-height: 1.15; border-left: 10px solid #fbbc05; border-radius: 4px; padding-left: 14px">Pro, Max and Ultra</h3>
+<p style="margin: 0">Add it yourself and start asking.</p>
+</div>
+<div style="background: #fdf7ee; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 26px; line-height: 1.15; border-left: 10px solid #ea4335; border-radius: 4px; padding-left: 14px">Team and Enterprise</h3>
+<p style="margin: 0">An owner of your Claude organization adds it first. Then you sign in with your own Google account.</p>
+</div>
+</div>
+</div>
+</section>
 <section style="background: #1a66d9; padding: 26px 24px 92px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
 <h2 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em; color: #fff8ee">Pick a question. See what comes back.</h2>
@@ -222,6 +241,33 @@ Search Console Chat</a>
 <li style="background: #ffffff; border-radius: 99px; padding: 14px 26px">Google sign-in stored encrypted</li>
 <li style="background: #ffffff; border-radius: 99px; padding: 14px 26px"><a href="https://myaccount.google.com/connections">Remove access any time</a></li>
 </ul>
+</div>
+</section>
+<section id="catch" style="background: #d3ecda; padding: 100px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em">So what’s the catch? There isn’t one.</h2>
+<div style="border-top: 3px solid #1c5a36; padding-top: 14px; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 23px; line-height: 1.2">Are you selling my data?</h3>
+<p style="margin: 0">No. Your reports go to Claude and we don’t keep them, so there is nothing to sell.</p>
+</div>
+<div style="border-top: 3px solid #1c5a36; padding-top: 14px; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 23px; line-height: 1.2">Then how can it be free?</h3>
+<p style="margin: 0">It costs very little to run. Claude does the thinking, on the Claude account you already have.</p>
+</div>
+<div style="border-top: 3px solid #1c5a36; padding-top: 14px; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 23px; line-height: 1.2">How do I know that’s true?</h3>
+<p style="margin: 0">All the code is public. <a href="https://github.com/bobchandra/claude-search-console">Read it on GitHub</a>, or ask Claude to read it for you.</p>
+</div>
+</div>
+<div style="background: #fffaf3; border-radius: 30px; padding: clamp(26px, 3.6vw, 48px); box-shadow: 0 24px 54px #1c5a3633; display: flex; flex-direction: column; gap: 18px; font-size: 19px">
+<h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 30px; line-height: 1.15">Why I built it</h3>
+<p style="margin: 0">I wanted to run my business and manage all my operations within AI. That included seeing how my websites do on Google.</p>
+<p style="margin: 0">I looked at GSC Wizard and Windsor.ai. GSC Wizard has a lot of advanced tables and pages, and I wasn’t using most of them. I don’t think most people need them.</p>
+<p style="margin: 0">Each subscription would also have cost me a couple of hundred dollars a year.</p>
+<p style="margin: 0; font-weight: 700">So I built this tool, and now anyone can use it for free.</p>
+<p style="margin: 6px 0 0; border-top: 2px solid #ecdcc8; padding-top: 18px"><a href="https://bobchandra.com" style="font-family: Outfit, sans-serif; font-weight: 700; font-size: 24px">Bob Chandra</a></p>
+</div>
 </div>
 </section>
 <section style="background: #2b211d; color: #fdf0df; padding: 84px 24px">
