@@ -44,6 +44,16 @@ Without one, you end up exporting spreadsheets by hand or paying for a service i
 
 > No. Google crawled it on 3 March but chose not to index it. Nothing is blocking it, so the next thing to check is whether the page has enough useful content of its own.
 
+## Two ways to use it
+
+| | [Search Console Chat](https://searchconsolechat.com) (hosted) | Your own copy |
+| --- | --- | --- |
+| Setup | Add `https://searchconsolechat.com/mcp` to Claude as a custom connector and sign in with Google | About 15 minutes, once |
+| Where your data goes | From Google, through Search Console Chat, to Claude. Reports aren't stored, and your Google sign-in is stored encrypted. | From Google to your computer or Cloudflare account, then to Claude |
+| Best for | Starting right away | Keeping everything in your own accounts |
+
+Both are free and read-only, and give Claude the same tools. The rest of this page covers running your own copy. The hosted version's code is in [`hosted`](hosted).
+
 ## Is it a normal Claude connector?
 
 Yes. Once it's set up, it works like any other connector: you ask in a normal chat and Claude fetches the data. The difference is how you add it. It isn't in Claude's connector directory, so there is no one-click Connect button. You set up your own private copy once. The [setup prompt](#set-up-with-one-prompt) below gets Claude Code to do most of that for you. You don't need the prompt again afterwards.

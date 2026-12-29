@@ -1,0 +1,14 @@
+{
+  // The hosted version at searchconsolechat.com. To run a private copy instead, use the file one folder up.
+  "name": "search-console-chat",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "searchconsolechat.com", "custom_domain": true }],
+  // Holds encrypted sign-ins. Wrangler creates the namespace on the first deploy.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  // Secrets to add in Cloudflare: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+  "observability": { "enabled": false }
+}
