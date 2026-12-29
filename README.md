@@ -52,7 +52,7 @@ Without one, you end up exporting spreadsheets by hand or paying for a service i
 | Where your data goes | From Google, through Search Console Chat, to Claude. Reports aren't stored, and your Google sign-in is stored encrypted. | From Google to your computer or Cloudflare account, then to Claude |
 | Best for | Starting right away | Keeping everything in your own accounts |
 
-Both are free and read-only, and give Claude the same tools. The rest of this page covers running your own copy. The hosted version's code is in [`hosted`](hosted).
+Both are completely free, with no paid version. Both are read-only and give Claude the same tools. The rest of this page covers running your own copy. The hosted version's code is in [`hosted`](hosted).
 
 ## Is it a normal Claude connector?
 
